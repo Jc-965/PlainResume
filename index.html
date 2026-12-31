@@ -469,8 +469,8 @@
     /* Page spacers stay visible: they reproduce the exact page cuts shown in the preview. */
     .page-spacer { display: block !important; }
     .main { display: block; height: auto !important; min-height: 0 !important; padding: 0 !important; background: #fff !important; }
-    .preview-pane { display: block; border: none; box-shadow: none; }
-    .preview { overflow: visible; background: #fff; padding: 0; height: auto; }
+    .preview-pane { display: block; border: none; box-shadow: none !important; }
+    .preview { overflow: visible; background: #fff !important; padding: 0; height: auto; }
     .paper-stage { width: auto !important; height: auto !important; }
     .paper-wrap { position: static !important; transform: none !important; width: auto !important; height: auto !important; }
     /* Keep each template's own padding so print margins match the preview exactly. */
@@ -868,6 +868,9 @@ function parse(raw) {
     const [left, right] = extractMeta(t, el);
     const lastBlk = cur.blocks[cur.blocks.length - 1];
     const inEntry = lastBlk && lastBlk.type === "entry";
+
+    // A long line above the first section is a summary, not an accomplishment.
+    if (cur.title === null && !inEntry && right === "" && !hasExplicit && t.length >= 46) { addPara(t, sourceLine); continue; }
 
     // unmarked accomplishment lines: long sentences, or any prose line while a bullet run is open
     if ((el || inEntry) && right === "" && !hasExplicit && /\s/.test(t) && (t.length >= 46 || openBullets)) { addBullet(t, sourceLine); continue; }
