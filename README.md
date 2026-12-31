@@ -1,53 +1,38 @@
 <div align="center">
 
+<img src="docs/images/logo.svg" alt="" width="64">
+
 # PlainResume
 
-### Plain text in. Polished resume out.
+**Write your resume as plain text and download it as a formatted PDF.**
 
-PlainResume is a free, open-source resume builder. It turns the resume you can already write in a text box into a clean, print-ready PDF. No account, no fifty-field form, no build step, and no file upload. It is a single HTML file that runs entirely in your browser.
+[Open the app](https://jc-965.github.io/PlainResume/) · [Writing guide](#writing-your-resume) · [How it works](#how-it-works) · [Contributing](CONTRIBUTING.md)
 
-[![Live demo](https://img.shields.io/badge/live%20demo-open%20the%20app-2563eb?style=for-the-badge)](https://jc-965.github.io/PlainResume/)
-
-[![MIT license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
-[![GitHub stars](https://img.shields.io/github/stars/Jc-965/PlainResume?style=flat&color=f5b301)](https://github.com/Jc-965/PlainResume/stargazers)
-[![PRs welcome](https://img.shields.io/badge/PRs-welcome-8a63d2)](CONTRIBUTING.md)
-[![Zero dependencies](https://img.shields.io/badge/dependencies-zero-1f883d)](#whats-inside)
-
-<a href="https://jc-965.github.io/PlainResume/"><img src="https://github.com/Jc-965/PlainResume/releases/download/v1.0.0/onepage-hero.png" alt="The PlainResume editor showing plain text on the left and a live, formatted resume on the right" width="900"></a>
-
-<sub>Type or paste on the left. Watch a formatted, one-page resume build itself on the right.</sub>
-
-**[Open the live app](https://jc-965.github.io/PlainResume/)**
+<a href="https://jc-965.github.io/PlainResume/">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/editor-dark.webp">
+    <img src="docs/images/editor-light.webp" alt="The PlainResume editor. Resume text is on the left, and the formatted resume is on the right." width="900">
+  </picture>
+</a>
 
 </div>
 
----
+PlainResume is a resume builder that runs in your browser. You type or paste your
+resume as text, and it recognizes your name, contact details, sections, jobs, and
+dates. The formatted page updates as you type.
 
-## Why it's better
+The app is a single HTML file with no dependencies. There is nothing to install and
+no account to create, and your resume stays in your browser.
 
-Most resume builders, including resume.io, Zety, and Canva, make you pour your experience into dozens of tiny inputs, then lock the good export behind a subscription, and keep a copy of your data on their servers. PlainResume takes the opposite path. You write the way you think, the parser does the formatting, and nothing ever leaves the page.
+## From text to resume
 
-| Dimension | Typical resume builder | PlainResume |
-| :--- | :--- | :--- |
-| **Account** | Sign up required | None, ever |
-| **Your data** | Stored on their servers | Stays in your browser |
-| **Input style** | Dozens of tiny form fields | Plain text you paste or type |
-| **Formatting** | Manual drag, click, and resize | Automatic, on every keystroke |
-| **Export** | Often behind a paywall | Free, through the browser print dialog |
-| **Templates** | Limited on the free tier | Seven, switchable instantly |
-| **Hosting** | Their site only | One file you can host anywhere |
-| **Dependencies** | Many | Zero |
-
-If you have used the popular [Jake's Resume](https://github.com/jakegut/resume) LaTeX template on Overleaf, the Jake's template here gives you that exact look with no LaTeX, no compiler, and no signup.
-
-## From raw text to a structured resume
-
-This is the part that feels like magic. Drop in something rough, with uneven spacing, lowercase labels, missing bullets, and dates glued to job titles. PlainResume reads the structure and rebuilds it as a clean, aligned resume in real time.
+Your text doesn't need to be tidy. In this example, the company, job title, and dates are
+on one line, and the bullets have no markers.
 
 <table>
 <tr>
-<th align="left">Raw text you paste</th>
-<th align="center">Structured resume you get</th>
+<th align="left">What you paste</th>
+<th align="left">What you get</th>
 </tr>
 <tr>
 <td valign="top">
@@ -55,9 +40,6 @@ This is the part that feels like magic. Drop in something rough, with uneven spa
 rowan pike
 rowan.pike@example.com  (555) 010-9134  Oakland CA
 software engineer / platform and product
-summary
-Software engineer building web apps, data
-workflows, and internal platforms.
 EXPERIENCE
 Acme Cloud, San Francisco   Software Engineer   2022 - Now
 rebuilt billing pipeline with Postgres, Redis, Node.
@@ -71,122 +53,121 @@ languages TypeScript, Go, Python, SQL
 backend Node, FastAPI, Postgres, Redis
 </pre>
 </td>
-<td valign="top" align="center">
-<img src="https://github.com/Jc-965/PlainResume/releases/download/v1.0.0/resume-jakesans.png" alt="The same content rebuilt as a clean, aligned resume in the Jake Sans template" width="430">
+<td valign="top">
+<img src="docs/images/example-output.webp" alt="The same text as a formatted resume in the Jake Sans template, with the dates aligned on the right." width="430">
 </td>
-</tr>
-</table>
-
-<sub>Left: text dropped straight into the editor. Right: the Jake Sans template, parsed and aligned automatically. Same words, zero manual formatting.</sub>
-
-There is no special markup to memorize. A few light conventions, listed in [Writing tips](#writing-tips), help the parser when your input gets unusual.
-
-## One source, every template
-
-Pick a direction from a dropdown with live thumbnail previews, then fine-tune the font and accent color. The text you wrote never changes, only the styling around it.
-
-<table>
-<tr>
-<td align="center"><img src="https://github.com/Jc-965/PlainResume/releases/download/v1.0.0/resume-modern.png" alt="Modern template" width="210"><br><sub><b>Modern</b></sub></td>
-<td align="center"><img src="https://github.com/Jc-965/PlainResume/releases/download/v1.0.0/resume-elegant.png" alt="Elegant template" width="210"><br><sub><b>Elegant</b></sub></td>
-<td align="center"><img src="https://github.com/Jc-965/PlainResume/releases/download/v1.0.0/resume-minimal.png" alt="Minimal template" width="210"><br><sub><b>Minimal</b></sub></td>
-<td align="center"><img src="https://github.com/Jc-965/PlainResume/releases/download/v1.0.0/resume-jakesans.png" alt="Jake Sans template" width="210"><br><sub><b>Jake Sans</b></sub></td>
 </tr>
 </table>
 
 ## Features
 
-- **Live preview.** Every keystroke updates the page right away.
-- **Seven templates.** Switch the entire look from a dropdown with live thumbnails, then fine-tune the font and accent color.
-- **Messy paste support.** Dates, locations, bullets, degree lines, and contact rows get cleaned up for you.
-- **True-to-preview PDF export.** The exported PDF matches the preview page for page, including where each page cuts. Text stays selectable and friendly to an [applicant tracking system](https://en.wikipedia.org/wiki/Applicant_tracking_system).
-- **Click to source.** Select something in the preview and PlainResume jumps to the matching line in the editor.
-- **Shareable links.** Your resume can be packed into the URL, so sending the link recreates the document.
-- **Local autosave.** Close the tab, reopen it later, and pick up from the last text you wrote.
-- **Light and dark theme.** Follows your browser's color scheme, with a one-click toggle to override it.
-- **Keyboard friendly and zoomable.** Adjust text size, zoom the page, or fit it to the pane.
+- **Live preview:** The resume updates as you type and shows where each page ends.
+- **Seven templates:** Switch between them at any time, and choose a font and an accent
+  color. Your text stays the same.
+- **PDF export:** The PDF has the same page breaks as the preview. Its text can be
+  selected and searched, which applicant tracking systems need to read a resume.
+- **Links to the source:** Click something in the preview to jump to that line in the
+  editor.
+- **Autosave:** Your last resume is saved in the browser and opens again on your next visit.
+- **Share links:** You can copy a link that contains the whole resume.
 
 ## Templates
 
-Seven directions, from quiet and modern to classic and academic.
+<table>
+<tr>
+<td align="center"><img src="docs/images/template-modern.webp" alt="Modern template" width="200"><br><b>Modern</b></td>
+<td align="center"><img src="docs/images/template-minimal.webp" alt="Minimal template" width="200"><br><b>Minimal</b></td>
+<td align="center"><img src="docs/images/template-compact.webp" alt="Compact template" width="200"><br><b>Compact</b></td>
+<td align="center"><img src="docs/images/template-elegant.webp" alt="Elegant template" width="200"><br><b>Elegant</b></td>
+</tr>
+<tr>
+<td align="center"><img src="docs/images/template-computer-modern.webp" alt="Computer Modern template" width="200"><br><b>Computer Modern</b></td>
+<td align="center"><img src="docs/images/template-jakes.webp" alt="Jake's template" width="200"><br><b>Jake's</b></td>
+<td align="center"><img src="docs/images/template-jake-sans.webp" alt="Jake Sans template" width="200"><br><b>Jake Sans</b></td>
+<td></td>
+</tr>
+</table>
 
-- **Modern.** Clean sans serif with accent section rules.
-- **Minimal.** Airy spacing and a softer editorial feel.
-- **Compact.** Dense layout for resumes that must stay on one page.
-- **Elegant.** Serif type with centered headings and subtle accents.
-- **Computer Modern.** Styled after the [Computer Modern](https://en.wikipedia.org/wiki/Computer_Modern) family from LaTeX, for an academic look.
-- **Jake's.** A centered name layout inspired by the popular [Jake's Resume](https://github.com/jakegut/resume) format used across the CS community.
-- **Jake Sans.** The same practical structure with a modern sans serif finish.
+Compact fits the most text on a page. Jake's follows the layout of
+[Jake's Resume](https://github.com/jakegut/resume), a popular LaTeX template, and
+Computer Modern resembles the look of LaTeX documents.
 
-Each template pairs with your choice of font and accent color.
+## Writing your resume
 
-## Try it
+PlainResume needs no special syntax. If it reads something differently than you
+intended, these conventions make the structure clear:
 
-Use it right now, nothing to install:
+| To add | Write |
+| --- | --- |
+| Your name | Your name on the first line |
+| Contact details | `email \| phone \| website \| city` on the second line |
+| A section | A heading such as `EXPERIENCE`, `Projects`, or `Skills:` |
+| A job | `Title \| Dates`, then `Company \| Location` on the next line |
+| A bullet | A line that starts with `-` |
+| A group of skills | `Languages: TypeScript, Python, SQL` |
 
-**[Open the live app](https://jc-965.github.io/PlainResume/)**
+The **Info** button in the app shows a complete example.
 
-## Writing tips
+## How it works
 
-You do not need a special syntax, but these conventions give the parser a clearer signal:
+Each change to the text runs through the same steps:
 
-- Put the candidate name on the first line.
-- Put contact details on the second line.
-- Use section labels like `EXPERIENCE`, `Projects`, or `Skills:`.
-- For a role, write `Title | Dates`, then `Company | Location` on the next line.
-- Start a line with `-` when you want an exact bullet.
-- Use `Label: value` for skill groups, for example `Languages: TypeScript, Python, SQL`.
-
-## What the parser cleans up
-
-PlainResume is built for real pasted resumes, not only perfect examples. It can:
-
-- Detect date ranges even when the spacing is inconsistent.
-- Move dates and locations into a tidy right-aligned column.
-- Turn loose achievement lines into bullets inside experience and project sections.
-- Recognize common education patterns, including schools, degrees, coursework, and graduation dates.
-- Identify emails, phone numbers, and portfolio-style links as contact details.
-
-## Privacy by design
-
-PlainResume runs entirely in the browser. Your resume text is kept in local storage for convenience, and a shared resume is encoded into the link you copy. There is no server, no database, and no analytics. See [SECURITY.md](SECURITY.md) for the full security model.
-
-One nice side effect: bookmarking the page is a real save button. As long as you have not cleared browser storage, reopening the site brings back the last resume you edited.
-
-## What's inside
-
-```text
-.
-|-- index.html       # The whole app: markup, styles, parser, renderer, and samples
-|-- sitemap.xml      # Search engine sitemap for the live site
-|-- README.md        # You are here
-|-- CONTRIBUTING.md  # How to contribute
-|-- SECURITY.md      # Security model and reporting
-`-- LICENSE          # MIT license
+```mermaid
+flowchart LR
+    text["Your text"] --> parser["Parser"]
+    parser --> data["Resume data"]
+    data --> renderer["Renderer"]
+    renderer --> layout["Page layout"]
+    layout --> preview["Preview"]
+    layout --> pdf["PDF"]
+    text -. autosave .-> storage[("Browser storage")]
+    text -. copy link .-> link["Share link"]
 ```
 
-No frameworks, no bundler, no package install. Just open the file. The screenshots in this README are hosted as [release assets](https://github.com/Jc-965/PlainResume/releases/tag/v1.0.0), so the repository tree stays to a single HTML file plus docs.
+1. **Parser:** Reads the text line by line and finds the name, contact details, sections,
+   entries, dates, and bullets.
+2. **Renderer:** Turns the result into HTML for the selected template. All text is escaped
+   first, so a resume can't insert code into the page.
+3. **Page layout:** Divides the resume into letter-size pages. The browser's print dialog
+   uses the same page breaks to create the PDF.
 
-## Roadmap
+## Privacy
 
-- Sharper print tuning across every browser.
-- More one-page spacing controls.
-- Optional section reordering.
-- Import and export helpers for plain text and Markdown.
-- More templates, including two-column layouts.
+PlainResume has no server, analytics, or external requests. Your text is saved only in
+your browser's local storage.
+
+A share link contains the full text of your resume, so anyone who has the link can read
+it. [SECURITY.md](SECURITY.md) describes the security model and how to report a problem.
+
+## Run it locally
+
+There is no build step. Clone the repository and open the file:
+
+```bash
+git clone https://github.com/Jc-965/PlainResume.git
+cd PlainResume
+open index.html
+```
+
+`open` is the macOS command. On other systems, open `index.html` in your browser.
+
+```
+PlainResume/
+├── index.html         The whole app: markup, styles, parser, and renderer
+├── docs/images/       Pictures for this README and link previews
+├── sitemap.xml        Sitemap for the live site
+├── CONTRIBUTING.md    How index.html is organized and how to test a change
+├── SECURITY.md        Security model and how to report a problem
+└── LICENSE
+```
 
 ## Contributing
 
-Small, focused improvements are very welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) for how the single file is organized and what makes a change easy to review. Open an issue to talk through larger ideas before sending a pull request.
+Bug reports and small improvements are welcome. If PlainResume misreads your resume,
+open an issue with the text that caused it and remove your personal details first.
+[CONTRIBUTING.md](CONTRIBUTING.md) explains the code and what to check before you open a
+pull request.
 
-## Support the project
+## License
 
-If PlainResume helped you land an interview or saved you a subscription, a star helps other job seekers find it.
-
-[![Star this repo](https://img.shields.io/badge/star-this%20repo-f5b301?style=for-the-badge&logo=github)](https://github.com/Jc-965/PlainResume)
-
-## License and acknowledgements
-
-Released under the [MIT License](https://opensource.org/license/mit). See [LICENSE](LICENSE) for the full text.
-
-Template inspiration comes from the [Jake's Resume](https://github.com/jakegut/resume) layout and the [Computer Modern](https://en.wikipedia.org/wiki/Computer_Modern) type family. Badges are generated by [Shields.io](https://shields.io).
+PlainResume is available under the [MIT License](LICENSE).

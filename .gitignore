@@ -5,3 +5,6 @@ site/
 .netlify/
 .DS_Store
 node_modules/
+
+# Pictures for the README and link previews
+!docs/images/*.png

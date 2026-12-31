@@ -39,4 +39,4 @@ Open an issue with the text you pasted (redact anything personal), the template 
 
 ## Bigger ideas
 
-Open an issue first so we can talk through the design before you write code. Roadmap items in the README are a good place to start.
+Open an issue first so we can talk through the design before you write code.
