@@ -6,9 +6,9 @@
 
 **Write your resume as plain text and download it as a formatted PDF.**
 
-[Open the app](https://jc-965.github.io/PlainResume/) · [Writing guide](#writing-your-resume) · [How it works](#how-it-works) · [Contributing](CONTRIBUTING.md)
+[Open the app](https://plainresume.vercel.app/) · [Writing guide](#writing-your-resume) · [How it works](#how-it-works) · [Contributing](CONTRIBUTING.md)
 
-<a href="https://jc-965.github.io/PlainResume/">
+<a href="https://plainresume.vercel.app/">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/images/editor-dark.webp">
     <img src="docs/images/editor-light.webp" alt="The PlainResume editor. Resume text is on the left, and the formatted resume is on the right." width="900">

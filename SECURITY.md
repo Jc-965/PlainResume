@@ -12,7 +12,7 @@ PlainResume is a static, single-file web app with no server side at all.
 
 ## Supported versions
 
-Only the latest version on the `master` branch and the live site at https://jc-965.github.io/PlainResume/ are supported.
+Only the latest version on the `master` branch and the live site at https://plainresume.vercel.app/ are supported.
 
 ## Reporting a vulnerability
 
