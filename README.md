@@ -10,8 +10,10 @@
 
 <a href="https://plainresume.vercel.app/">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/images/editor-dark.webp">
-    <img src="docs/images/editor-light.webp" alt="The PlainResume editor. Resume text is on the left, and the formatted resume is on the right." width="900">
+    <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="docs/images/editor-dark.webp">
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/images/editor-light.webp">
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/demo-dark.webp">
+    <img src="docs/images/demo-light.webp" alt="Unformatted text is added to the editor on the left, and a formatted resume appears on the right. The template then changes from Jake Sans to Elegant, Minimal, and Modern." width="900">
   </picture>
 </a>
 
@@ -110,6 +112,22 @@ intended, these conventions make the structure clear:
 
 The **Info** button in the app shows a complete example.
 
+## Applicant tracking systems
+
+Many employers use software that reads your resume before a person does. To check that
+PlainResume's PDFs work with such software, two sample resumes were exported in all seven
+templates. These programs then read the 14 PDFs:
+
+| Program | Result |
+| --- | --- |
+| pdftotext, pypdf, pdfminer.six, PyMuPDF, pdf.js, and Apache Tika | Found all the text, with the sections in the right order |
+| [OpenResume](https://github.com/xitanggg/open-resume) parser | Recognized the name, email, phone number, school, employers, job titles, and dates in every PDF |
+
+The PDFs were created with Chrome on a Mac in December 2026. Employers use many different
+systems, and most of them can't be tested from outside, so this doesn't guarantee how a
+particular one reads your resume. An automatic test repeats the pdf.js check after every
+change.
+
 ## How it works
 
 Each change to the text runs through the same steps:
@@ -157,6 +175,7 @@ open index.html
 PlainResume/
 ├── index.html         The whole app: markup, styles, parser, and renderer
 ├── docs/images/       Pictures for this README and link previews
+├── tests/             Browser tests, and tests that read the exported PDFs
 ├── sitemap.xml        Sitemap for the live site
 ├── CONTRIBUTING.md    How index.html is organized and how to test a change
 ├── SECURITY.md        Security model and how to report a problem
