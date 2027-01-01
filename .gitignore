@@ -8,3 +8,6 @@ node_modules/
 
 # Pictures for the README and link previews
 !docs/images/*.png
+
+# Output of a failed test run
+test-results/
