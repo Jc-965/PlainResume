@@ -19,17 +19,18 @@
 
 </div>
 
-PlainResume is a resume builder that runs in your browser. You type or paste your
-resume as text, and it recognizes your name, contact details, sections, jobs, and
-dates. The formatted page updates as you type.
+PlainResume is a browser-based resume builder with live previews and customizable
+templates. Paste or write your resume in plain text, and PlainResume automatically
+identifies its structure, including contact details, sections, experience, and dates.
 
-The app is a single HTML file with no dependencies. There is nothing to install and
-no account to create, and your resume stays in your browser.
+The entire app runs from a single HTML file with no runtime dependencies. There is no
+installation, account, or server-side processing, and your resume is stored only in
+your browser.
 
 ## From text to resume
 
-Your text doesn't need to be tidy. In this example, the company, job title, and dates are
-on one line, and the bullets have no markers.
+PlainResume accepts loosely formatted text. In this example, the company, job title, and
+dates share one line, and the bullet points have no markers.
 
 **What you paste**
 
@@ -60,19 +61,20 @@ backend Node, FastAPI, Postgres, Redis
 
 ## Features
 
-- **Live preview:** The resume updates as you type and shows where each page ends.
-- **Seven templates:** Switch between them at any time, and choose a font and an accent
-  color. Your text stays the same.
-- **PDF export:** The PDF has the same page breaks as the preview. Its text can be
-  selected and searched, which applicant tracking systems need to read a resume.
-- **Links to the source:** Click something in the preview to jump to that line in the
-  editor.
-- **Autosave:** Your last resume is saved in the browser and opens again on your next visit.
-- **Share links:** You can copy a link that contains the whole resume.
+- **Live preview:** The resume updates as you type and shows every page break.
+- **Seven templates:** Switch templates at any time without changing your text, and
+  customize the font and accent color.
+- **PDF export:** Export a PDF with the same pagination as the preview and selectable,
+  searchable text for compatibility with resume-parsing tools.
+- **Editor navigation:** Click an element in the preview to jump to its corresponding line
+  in the text editor.
+- **Autosave:** Your resume is saved automatically in local browser storage and restored
+  when you return.
+- **Share links:** Copy a link that contains your entire resume.
 
 ## Templates
 
-Click a picture to see it in full size.
+Click an image to view it at full size.
 
 <table>
 <tr>
@@ -94,12 +96,12 @@ Click a picture to see it in full size.
 
 Compact fits the most text on a page. Jake's follows the layout of
 [Jake's Resume](https://github.com/jakegut/resume), a popular LaTeX template, and
-Computer Modern resembles the look of LaTeX documents.
+Computer Modern is styled after standard LaTeX documents.
 
 ## Writing your resume
 
-PlainResume needs no special syntax. If it reads something differently than you
-intended, these conventions make the structure clear:
+No special syntax is required. If PlainResume misinterprets part of your resume, use these
+conventions to make the structure explicit:
 
 | To add | Write |
 | --- | --- |
@@ -108,29 +110,29 @@ intended, these conventions make the structure clear:
 | A section | A heading such as `EXPERIENCE`, `Projects`, or `Skills:` |
 | A job | `Title \| Dates`, then `Company \| Location` on the next line |
 | A bullet | A line that starts with `-` |
-| A group of skills | `Languages: TypeScript, Python, SQL` |
+| A skill category | `Languages: TypeScript, Python, SQL` |
 
 The **Info** button in the app shows a complete example.
 
 ## Applicant tracking systems
 
-Many employers use software that reads your resume before a person does. To check that
-PlainResume's PDFs work with such software, two sample resumes were exported in all seven
-templates. These programs then read the 14 PDFs:
+Applicant tracking systems often extract structured information from resumes. PlainResume's
+PDF output was tested with several independent PDF extraction tools and a resume parser. Two
+sample resumes were exported in all seven templates, for a total of 14 PDFs:
 
-| Program | Result |
+| Tool | Result |
 | --- | --- |
-| pdftotext, pypdf, pdfminer.six, PyMuPDF, pdf.js, and Apache Tika | Found all the text, with the sections in the right order |
-| [OpenResume](https://github.com/xitanggg/open-resume) parser | Recognized the name, email, phone number, school, employers, job titles, and dates in every PDF |
+| pdftotext, pypdf, pdfminer.six, PyMuPDF, pdf.js, and Apache Tika | Extracted all resume text in the correct section order |
+| [OpenResume](https://github.com/xitanggg/open-resume) parser | Identified the name, email, phone number, school, employers, job titles, and dates in every PDF |
 
-The PDFs were created with Chrome on a Mac in December 2026. Employers use many different
-systems, and most of them can't be tested from outside, so this doesn't guarantee how a
-particular one reads your resume. An automatic test repeats the pdf.js check after every
-change.
+The PDFs were exported from Chrome on macOS in December 2026. Employers use many different
+systems, most of which can't be tested externally, so these results don't guarantee how a
+particular system will parse your resume. An automated regression test verifies PDF text
+extraction with pdf.js after changes.
 
 ## How it works
 
-Each change to the text runs through the same steps:
+Every edit runs through the same pipeline:
 
 ```mermaid
 flowchart LR
@@ -144,20 +146,20 @@ flowchart LR
     text -. copy link .-> link["Share link"]
 ```
 
-1. **Parser:** Reads the text line by line and finds the name, contact details, sections,
-   entries, dates, and bullets.
-2. **Renderer:** Turns the result into HTML for the selected template. All text is escaped
-   first, so a resume can't insert code into the page.
+1. **Parser:** Processes the text line by line and converts it into structured resume data:
+   name, contact details, sections, entries, dates, and bullets.
+2. **Renderer:** Renders the structured resume data using the selected HTML template.
+   User-supplied text is escaped before rendering to prevent HTML injection.
 3. **Page layout:** Divides the resume into letter-size pages. The browser's print dialog
-   uses the same page breaks to create the PDF.
+   creates the PDF from the same layout, so its page breaks match the preview.
 
 ## Privacy
 
-PlainResume has no server, analytics, or external requests. Your text is saved only in
+PlainResume has no backend, analytics, or external requests. Your text is saved only in
 your browser's local storage.
 
-A share link contains the full text of your resume, so anyone who has the link can read
-it. [SECURITY.md](SECURITY.md) describes the security model and how to report a problem.
+A share link contains the full text of your resume, so anyone with the link can read it.
+[SECURITY.md](SECURITY.md) describes the security model and how to report a vulnerability.
 
 ## Run it locally
 
@@ -173,21 +175,21 @@ open index.html
 
 ```
 PlainResume/
-├── index.html         The whole app: markup, styles, parser, and renderer
-├── docs/images/       Pictures for this README and link previews
-├── tests/             Browser tests, and tests that read the exported PDFs
+├── index.html         The entire app: markup, styles, parser, and renderer
+├── docs/images/       Images for this README and link previews
+├── tests/             Browser tests and PDF text extraction tests
 ├── sitemap.xml        Sitemap for the live site
 ├── CONTRIBUTING.md    How index.html is organized and how to test a change
-├── SECURITY.md        Security model and how to report a problem
+├── SECURITY.md        Security model and vulnerability reporting
 └── LICENSE
 ```
 
 ## Contributing
 
-Bug reports and small improvements are welcome. If PlainResume misreads your resume,
-open an issue with the text that caused it and remove your personal details first.
-[CONTRIBUTING.md](CONTRIBUTING.md) explains the code and what to check before you open a
-pull request.
+Bug reports and small improvements are welcome. If PlainResume parses your resume
+incorrectly, remove your personal details and open an issue with the text that caused the
+problem. [CONTRIBUTING.md](CONTRIBUTING.md) explains how the code is organized and what to
+check before you open a pull request.
 
 ## License
 

@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>PlainResume: Free Resume Builder, No Signup | Plain Text to PDF</title>
-<meta name="description" content="PlainResume is a free, open-source resume builder with no signup and no upload. Type or paste plain text and get a polished, ATS-friendly, print-ready PDF in seven templates. Everything runs in your browser, so your data never leaves the page." />
+<title>PlainResume | Free, browser-based resume builder</title>
+<meta name="description" content="Create a formatted resume from plain text with seven customizable templates, live previews, and PDF export. Free, open source, and entirely browser-based." />
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" />
 <meta name="referrer" content="no-referrer" />
 <meta name="color-scheme" content="dark light" />
@@ -12,14 +12,14 @@
 <link rel="canonical" href="https://plainresume.vercel.app/" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="PlainResume" />
-<meta property="og:title" content="PlainResume: Free Resume Builder, No Signup" />
-<meta property="og:description" content="Type or paste plain text, get a polished one-page resume PDF. Free, open source, no account. It all runs in your browser." />
+<meta property="og:title" content="PlainResume | Free, browser-based resume builder" />
+<meta property="og:description" content="Create a formatted resume from plain text with seven customizable templates, live previews, and PDF export. Free, open source, and entirely browser-based." />
 <meta property="og:url" content="https://plainresume.vercel.app/" />
 <meta property="og:image" content="https://plainresume.vercel.app/docs/images/link-preview.png" />
 <meta property="og:image:alt" content="The PlainResume editor: plain text on the left, a live formatted resume on the right" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="PlainResume: Free Resume Builder, No Signup" />
-<meta name="twitter:description" content="Type or paste plain text, get a polished one-page resume PDF. Free, open source, no account. It all runs in your browser." />
+<meta name="twitter:title" content="PlainResume | Free, browser-based resume builder" />
+<meta name="twitter:description" content="Create a formatted resume from plain text with seven customizable templates, live previews, and PDF export. Free, open source, and entirely browser-based." />
 <meta name="twitter:image" content="https://plainresume.vercel.app/docs/images/link-preview.png" />
 <script type="application/ld+json">
 {
@@ -31,8 +31,8 @@
   "operatingSystem": "Any",
   "browserRequirements": "Requires JavaScript",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-  "description": "A free, open-source resume builder with no signup. Type or paste plain text and get a polished, ATS-friendly, print-ready PDF resume in seven templates, entirely in your browser.",
-  "featureList": "Live preview, seven resume templates, messy paste cleanup, ATS-friendly PDF export, shareable links, local autosave, no account required",
+  "description": "Create a formatted resume from plain text with seven customizable templates, live previews, and PDF export. Free, open source, and entirely browser-based.",
+  "featureList": "Live preview, seven resume templates, flexible plain-text parsing, PDF export with selectable text, shareable links, local autosave, no account required",
   "screenshot": "https://plainresume.vercel.app/docs/images/link-preview.png",
   "license": "https://opensource.org/license/mit",
   "sameAs": "https://github.com/Jc-965/PlainResume"
@@ -495,7 +495,7 @@
         <defs><linearGradient id="opg" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
           <stop stop-color="#8390ff"/><stop offset="1" stop-color="#5563ff"/></linearGradient></defs>
       </svg></span>
-      <span class="name">PlainResume <small>plain text in, clean resume out</small></span>
+      <span class="name">PlainResume <small>Your resume, from plain text</small></span>
     </div>
     <div class="spacer"></div>
     <div class="group">
@@ -520,10 +520,10 @@
       <select id="sample" title="Load a sample resume">
         <option value="" selected disabled hidden>Load sample…</option>
         <option value="clean">Polished example</option>
-        <option value="messy">Messy paste (no formatting)</option>
+        <option value="messy">Unformatted text</option>
       </select>
       <button id="share" aria-label="Copy a shareable link"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>Copy link</button>
-      <button class="primary" id="export" aria-label="Download as PDF" title="Opens your browser's print dialog. Choose 'Save as PDF' as the destination"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Download PDF</button>
+      <button class="primary" id="export" aria-label="Download as PDF" title="Opens your browser's print dialog. Choose 'Save as PDF' as the destination."><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Download PDF</button>
       <button class="info-button" id="infoBtn" type="button" aria-label="How to write your resume" title="How to write your resume"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>Info</button>
     </div>
   </div>
@@ -533,7 +533,7 @@
       <div class="pane-head">
         <div class="pane-title">
           <strong>Text</strong>
-          <span id="editorStatus">Paste messy text or start from a sample</span>
+          <span id="editorStatus">Paste your resume or load a sample.</span>
         </div>
         <div class="pane-tools" aria-label="Text size">
           <button class="tool-btn" id="textSmaller" type="button" aria-label="Smaller text" title="Smaller text">A-</button>
@@ -542,7 +542,7 @@
       </div>
       <div class="editor-wrap">
         <pre class="editor-highlights" id="highlights" aria-hidden="true"></pre>
-        <textarea id="src" spellcheck="false" placeholder="Paste your resume here. Messy is fine, or pick a sample above."></textarea>
+        <textarea id="src" spellcheck="false" placeholder="Write or paste your resume here. No special formatting required."></textarea>
       </div>
       <div class="ed-foot">
         <span class="saved"><i></i> Saved in your browser</span>
@@ -582,7 +582,7 @@
         <button class="help-close" id="helpClose" type="button" aria-label="Close">&times;</button>
       </div>
       <div class="help-body">
-        <p>PlainResume formats plain text as you type. There is no syntax to learn, and messy spacing is fine. These light conventions just give the parser a clearer signal.</p>
+        <p>PlainResume formats your resume as you type. No special syntax is required, but the following conventions help it identify sections and entries accurately.</p>
 
         <h3>Header</h3>
         <ul>
@@ -594,7 +594,7 @@
         <h3>Sections</h3>
         <ul>
           <li>Start a section with its own heading line, such as <code>EXPERIENCE</code>, <code>PROJECTS</code>, <code>EDUCATION</code>, or <code>SKILLS</code>.</li>
-          <li>All caps or Title Case both work, with or without a trailing colon.</li>
+          <li>Use all caps or title case, with or without a trailing colon.</li>
         </ul>
 
         <h3>Jobs and projects</h3>
@@ -611,7 +611,7 @@
 
         <h3>Dates and locations</h3>
         <ul>
-          <li>Write dates any way you like, such as <code>May 2025 - Aug 2025</code> or <code>2024 - Present</code>. PlainResume moves them into a clean right aligned column for you.</li>
+          <li>PlainResume supports common date formats, such as <code>May 2025 - Aug 2025</code> or <code>2024 - Present</code>. Dates are automatically right-aligned in the preview.</li>
         </ul>
 
         <h3>Example</h3>
@@ -628,7 +628,7 @@ Northwind Labs | Remote
 SKILLS
 Languages: TypeScript, Python, SQL</div>
 
-        <p class="help-foot">Not sure where to start? Load a sample from the toolbar to see a finished resume next to the text that made it.</p>
+        <p class="help-foot">Load a sample from the toolbar to see how PlainResume formats resume text.</p>
       </div>
     </div>
   </div>
@@ -912,7 +912,7 @@ function labeled(t) {
   return linkify(t);
 }
 function srcAttr(line) {
-  return line ? ' data-src-line="' + line + '" title="Jump to source line ' + line + '"' : "";
+  return line ? ' data-src-line="' + line + '" title="Jump to line ' + line + ' in the editor"' : "";
 }
 function srcWrap(line, html) {
   return line ? '<span' + srcAttr(line) + '>' + html + '</span>' : html;
@@ -1576,7 +1576,7 @@ exportBtn.addEventListener("click", e => {
     firstTime = !localStorage.getItem("plainresume_pdf_hint");
     if (firstTime) localStorage.setItem("plainresume_pdf_hint", "1");
   } catch (err) {}
-  if (firstTime) { toast('In the print dialog, choose "Save as PDF" as the destination'); setTimeout(go, 1100); }
+  if (firstTime) { toast('In the print dialog, choose "Save as PDF" as the destination.'); setTimeout(go, 1100); }
   else go();
 });
 document.getElementById("sample").addEventListener("change", e => {
@@ -1647,9 +1647,9 @@ function dec(s) { try { return JSON.parse(decodeURIComponent(escape(atob(s)))); 
 document.getElementById("share").addEventListener("click", () => {
   const url = location.origin + location.pathname + "#" + enc({ t: src.value, tpl: curTpl, ac: curAccent, font: curFont });
   history.replaceState(null, "", url);
-  const ok = () => toast("Link copied. The whole resume is in the URL");
-  if (navigator.clipboard) navigator.clipboard.writeText(url).then(ok, () => toast("Copied to the address bar"));
-  else toast("Copied to the address bar");
+  const ok = () => toast("Link copied. Anyone with this link can view your resume.");
+  if (navigator.clipboard) navigator.clipboard.writeText(url).then(ok, () => toast("Copy the share link from your address bar."));
+  else toast("Copy the share link from your address bar.");
 });
 let toastT;
 function toast(m) { const e = document.getElementById("toast"); e.textContent = m; e.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => e.classList.remove("show"), 2400); }

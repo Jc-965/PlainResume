@@ -4,7 +4,7 @@ Thanks for wanting to help. Small, focused improvements are very welcome.
 
 ## Running it locally
 
-There is no build step. Clone the repo and open `index.html` in a browser. That is the whole app.
+There is no build step. Clone the repository and open `index.html` in a browser.
 
 ```bash
 git clone https://github.com/Jc-965/PlainResume.git
@@ -14,7 +14,7 @@ open index.html
 
 ## How the single file is organized
 
-Everything lives in `index.html`, in this order:
+The entire app is in `index.html`, in this order:
 
 1. **Head and SEO tags.** Meta tags, social cards, and the content security policy.
 2. **Styles.** App chrome first, then the resume paper and the seven templates, then the light theme overrides, then responsive and print rules.
@@ -37,16 +37,16 @@ npx playwright install chromium
 npm test
 ```
 
-They check how the app reads unformatted text, that templates and share links keep it, and that a program can read the
-exported PDF in every template and font.
+The tests cover parsing of unformatted text, content preservation across templates and share links, HTML escaping, and
+PDF text extraction in every template and font.
 
 ## Guidelines
 
 - **Keep the app one file with zero dependencies.** No frameworks, no bundlers, no external requests. This constraint is the point of the project.
 - **Keep parser, rendering, and styling separate.** A change is easiest to review when it stays in one of those layers.
 - **Escape everything.** All user text must go through `esc()` before it reaches `innerHTML`. If you add a new render path, escape it.
-- **Test with messy input.** Load the "Messy paste" sample and make sure your change survives it. Check a one-page and a multi-page resume.
-- **Keep PDFs readable for programs.** Give headings less than 0.1em of letter spacing, and run the tests after you change a font or a template.
+- **Test with unformatted input.** Load the "Unformatted text" sample and make sure it still parses correctly. Check a one-page and a multi-page resume.
+- **Keep PDF text extractable.** Use less than 0.1em of letter spacing in headings, and run the tests after you change a font or a template.
 - **Check both themes and print.** Toggle light and dark, and confirm the print preview still matches the on-screen pages.
 
 ## Reporting bugs

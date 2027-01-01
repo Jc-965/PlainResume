@@ -1,6 +1,6 @@
 ---
 name: Bug report
-about: Something parsed, rendered, or printed wrong
+about: Something was parsed, rendered, or printed incorrectly
 title: ""
 labels: bug
 assignees: ""
