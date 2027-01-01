@@ -263,6 +263,8 @@
     position: relative; background: transparent; color: #1b1b1b; width: 8.5in; max-width: none; min-height: 11in;
     margin: 0 auto; padding: 0.6in 0.65in; line-height: 1.4; border-radius: 0;
     -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    /* Some fonts join letters such as "fl" into one symbol, which programs that read the PDF cannot decode. */
+    font-variant-ligatures: none;
   }
   .page-backgrounds { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
   .page-sheet {
@@ -294,6 +296,7 @@
   .paper.jake .r-headline, .paper.jakesans .r-headline { text-align: center; }
   .paper .r-contact { font-size: 12.5px; color: #333; margin-top: 5px; }
   .paper .r-contact a, .paper a { color: var(--pa); text-decoration: none; }
+  /* Templates keep the letter spacing of headings below 0.1em. Programs that read the PDF see "E D U C A T I O N" otherwise. */
   .paper h2.r-sec { font-size: 13px; margin: 16px 0 6px; }
   .paper .r-entry { margin-top: 8px; }
   .paper .r-row {
@@ -309,7 +312,7 @@
   .paper .r-label { font-weight: 700; }
 
   /* ---- Modern: sans, left name, accent underline headers ---- */
-  .paper.modern { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  .paper.modern { font-family: "Helvetica Neue", "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
   .paper.modern h2.r-sec { text-transform: uppercase; letter-spacing: 1.2px; color: var(--pa); border-bottom: 1.5px solid var(--pa); padding-bottom: 3px; }
 
   /* ---- Computer Modern: LaTeX-style serif, left, small-caps accent, justified ---- */
@@ -317,7 +320,7 @@
   .paper.compute h1.r-name { font-size: 21px; font-weight: 700; }
   .paper.compute .r-contact { margin-top: 3px; }
   .paper.compute .r-contact a, .paper.compute a { color: var(--pa); text-decoration: underline; }
-  .paper.compute h2.r-sec { font-variant: small-caps; text-transform: lowercase; letter-spacing: .4px; color: var(--pa); border-bottom: 1px solid var(--pa); padding-bottom: 1px; font-size: 15px; font-weight: 700; margin: 13px 0 4px; }
+  .paper.compute h2.r-sec { text-transform: uppercase; letter-spacing: .4px; color: var(--pa); border-bottom: 1px solid var(--pa); padding-bottom: 1px; font-size: 11.5px; line-height: 20px; font-weight: 700; margin: 13px 0 4px; }
   .paper.compute .r-meta { color: #111; }
   .paper.compute .r-para, .paper.compute li { text-align: justify; }
 
@@ -326,26 +329,26 @@
   .paper.jake h1.r-name { text-align: center; font-size: 28px; font-weight: 700; letter-spacing: .3px; }
   .paper.jake .r-contact { text-align: center; margin-top: 4px; }
   .paper.jake a { color: #111; text-decoration: underline; }
-  .paper.jake h2.r-sec { font-variant: small-caps; text-transform: lowercase; font-size: 15px; font-weight: 700; color: #111; border-bottom: 1px solid #111; padding-bottom: 1px; letter-spacing: .4px; margin: 12px 0 4px; }
+  .paper.jake h2.r-sec { text-transform: uppercase; font-size: 11.5px; line-height: 20px; font-weight: 700; color: #111; border-bottom: 1px solid #111; padding-bottom: 1px; letter-spacing: .4px; margin: 12px 0 4px; }
   .paper.jake .r-meta { font-style: italic; color: #222; }
 
   /* ---- Jake Sans: modern take, centered name, accent small-caps headers ---- */
-  .paper.jakesans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 13px; }
+  .paper.jakesans { font-family: "Helvetica Neue", "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 13px; }
   .paper.jakesans h1.r-name { text-align: center; font-size: 27px; font-weight: 800; }
   .paper.jakesans .r-contact { text-align: center; margin-top: 4px; color: #444; }
-  .paper.jakesans h2.r-sec { text-transform: uppercase; letter-spacing: 1.5px; font-size: 12px; font-weight: 700; color: var(--pa); border-bottom: 1.5px solid var(--pa); padding-bottom: 3px; margin: 14px 0 6px; }
+  .paper.jakesans h2.r-sec { text-transform: uppercase; letter-spacing: 1px; font-size: 12px; font-weight: 700; color: var(--pa); border-bottom: 1.5px solid var(--pa); padding-bottom: 3px; margin: 14px 0 6px; }
   .paper.jakesans .r-meta { color: #666; font-size: 12px; }
   .paper.jakesans .r-sub { color: #444; }
 
   /* ---- Minimal: airy sans, light grey section labels, no rules ---- */
-  .paper.minimal { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; padding: 0.62in 0.7in; }
+  .paper.minimal { font-family: "Helvetica Neue", "Segoe UI", Roboto, Helvetica, Arial, sans-serif; padding: 0.62in 0.7in; }
   .paper.minimal h1.r-name { font-weight: 600; font-size: 30px; letter-spacing: -.6px; }
   .paper.minimal .r-headline { font-weight: 400; color: #555; }
-  .paper.minimal h2.r-sec { text-transform: uppercase; letter-spacing: 2.6px; font-size: 10.5px; color: #9a9aa2; border: none; font-weight: 600; margin: 16px 0 6px; }
+  .paper.minimal h2.r-sec { text-transform: uppercase; letter-spacing: .7px; font-size: 10.5px; color: #9a9aa2; border: none; font-weight: 600; margin: 16px 0 6px; }
   .paper.minimal .r-meta { color: #888; }
 
   /* ---- Compact: dense, fits a lot on one page ---- */
-  .paper.compact { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 12px; line-height: 1.34; padding: 0.45in 0.55in; }
+  .paper.compact { font-family: "Helvetica Neue", "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 12px; line-height: 1.34; padding: 0.45in 0.55in; }
   .paper.compact h1.r-name { font-size: 21px; }
   .paper.compact h2.r-sec { text-transform: uppercase; letter-spacing: .8px; font-size: 11px; color: var(--pa); border-bottom: 1px solid var(--pa); padding-bottom: 1px; margin: 11px 0 4px; }
   .paper.compact .r-entry { margin-top: 5px; }
@@ -357,7 +360,7 @@
   .paper.elegant h1.r-name { text-align: center; font-weight: 600; font-size: 31px; letter-spacing: 1px; }
   .paper.elegant .r-headline { text-align: center; font-style: italic; font-weight: 400; color: var(--pa); }
   .paper.elegant .r-contact { text-align: center; }
-  .paper.elegant h2.r-sec { text-align: center; text-transform: uppercase; letter-spacing: 3px; font-size: 12px; color: #222; border: none; margin: 20px 0 9px; }
+  .paper.elegant h2.r-sec { text-align: center; text-transform: uppercase; letter-spacing: 1px; font-size: 12px; color: #222; border: none; margin: 20px 0 9px; }
   .paper.elegant h2.r-sec::after { content: ""; display: block; width: 38px; height: 1px; background: var(--pa); margin: 7px auto 0; }
   .paper.elegant .r-meta { font-style: italic; color: #555; }
 
@@ -940,6 +943,8 @@ function renderHTML(a) {
   return h;
 }
 /* ============================ app wiring ============================ */
+/* The system font of macOS is left out on purpose. Chrome writes it to a PDF letter by letter, and some
+   programs that read resumes then lose the spaces between words. */
 const FONTS = [
   ['Georgia, "Times New Roman", serif', "Georgia", "serif"],
   ['"Times New Roman", Times, serif', "Times New Roman", "serif"],
@@ -947,7 +952,7 @@ const FONTS = [
   ['"Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif', "Palatino", "serif"],
   ['"Latin Modern Roman", "CMU Serif", Georgia, serif', "Computer Modern", "serif"],
   ['Cambria, "Hoefler Text", Georgia, serif', "Cambria", "serif"],
-  ['-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif', "System Sans", "sans"],
+  ['Arial, Helvetica, sans-serif', "Arial", "sans"],
   ['Helvetica, Arial, sans-serif', "Helvetica", "sans"],
   ['Calibri, Carlito, "Segoe UI", sans-serif', "Calibri", "sans"],
   ['Verdana, Geneva, sans-serif', "Verdana", "sans"],
@@ -1475,7 +1480,8 @@ function setAccent(c) {
   try { localStorage.setItem("plainresume_accent", c); } catch (e) {}
 }
 function setFont(stack) {
-  curFont = stack || "";
+  /* Saved resumes and share links can still name the system font. They get the template's own font. */
+  curFont = stack && !stack.startsWith("-apple-system") ? stack : "";
   paper.style.fontFamily = curFont;  // "" reverts to the template's own font
   fontSel.value = curFont;
   fontSel.style.fontFamily = curFont; // preview the chosen face in the control itself
