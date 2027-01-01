@@ -51,6 +51,18 @@ test('opens a shared resume in another browser', async ({ page, browser }) => {
   await expect(other.locator('#paper')).toHaveClass(/compact/);
 });
 
+for (const theme of ['light', 'dark']) {
+  test(`shows the placeholder of an empty editor in the ${theme} theme`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme: theme });
+    await page.reload();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
+    await page.locator('#src').fill('');
+    // The text of the editor is transparent, because the highlighted copy behind it is visible instead.
+    const color = await page.locator('#src').evaluate((src) => getComputedStyle(src, '::placeholder').webkitTextFillColor);
+    expect(color).toMatch(/^rgb\(/);
+  });
+}
+
 test('shows code in a resume as text and never runs it', async ({ page }) => {
   const code = '<img src=x onerror="window.hacked = true">';
   await page.locator('#src').fill(`Mira Vale\n${code}\nEXPERIENCE\n- ${code}`);
