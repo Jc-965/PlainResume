@@ -29,14 +29,9 @@ no account to create, and your resume stays in your browser.
 Your text doesn't need to be tidy. In this example, the company, job title, and dates are
 on one line, and the bullets have no markers.
 
-<table>
-<tr>
-<th align="left">What you paste</th>
-<th align="left">What you get</th>
-</tr>
-<tr>
-<td valign="top">
-<pre>
+**What you paste**
+
+```text
 rowan pike
 rowan.pike@example.com  (555) 010-9134  Oakland CA
 software engineer / platform and product
@@ -51,11 +46,13 @@ combined PRs, deploy status, and incidents.
 SKILLS
 languages TypeScript, Go, Python, SQL
 backend Node, FastAPI, Postgres, Redis
-</pre>
-</td>
-<td valign="top">
-<img src="docs/images/example-output.webp" alt="The same text as a formatted resume in the Jake Sans template, with the dates aligned on the right." width="430">
-</td>
+```
+
+**What you get**
+
+<table>
+<tr>
+<td><img src="docs/images/example-output.webp" alt="The same text as a formatted resume in the Jake Sans template, with the dates aligned on the right." width="100%"></td>
 </tr>
 </table>
 
@@ -73,18 +70,23 @@ backend Node, FastAPI, Postgres, Redis
 
 ## Templates
 
+Click a picture to see it in full size.
+
 <table>
 <tr>
-<td align="center"><img src="docs/images/template-modern.webp" alt="Modern template" width="200"><br><b>Modern</b></td>
-<td align="center"><img src="docs/images/template-minimal.webp" alt="Minimal template" width="200"><br><b>Minimal</b></td>
-<td align="center"><img src="docs/images/template-compact.webp" alt="Compact template" width="200"><br><b>Compact</b></td>
-<td align="center"><img src="docs/images/template-elegant.webp" alt="Elegant template" width="200"><br><b>Elegant</b></td>
+<td align="center" colspan="2"><img src="docs/images/template-modern.webp" alt="Modern template" width="100%"><br><b>Modern</b></td>
 </tr>
 <tr>
-<td align="center"><img src="docs/images/template-computer-modern.webp" alt="Computer Modern template" width="200"><br><b>Computer Modern</b></td>
-<td align="center"><img src="docs/images/template-jakes.webp" alt="Jake's template" width="200"><br><b>Jake's</b></td>
-<td align="center"><img src="docs/images/template-jake-sans.webp" alt="Jake Sans template" width="200"><br><b>Jake Sans</b></td>
-<td></td>
+<td align="center" width="50%"><img src="docs/images/template-minimal.webp" alt="Minimal template" width="100%"><br><b>Minimal</b></td>
+<td align="center" width="50%"><img src="docs/images/template-compact.webp" alt="Compact template" width="100%"><br><b>Compact</b></td>
+</tr>
+<tr>
+<td align="center" width="50%"><img src="docs/images/template-elegant.webp" alt="Elegant template" width="100%"><br><b>Elegant</b></td>
+<td align="center" width="50%"><img src="docs/images/template-computer-modern.webp" alt="Computer Modern template" width="100%"><br><b>Computer Modern</b></td>
+</tr>
+<tr>
+<td align="center" width="50%"><img src="docs/images/template-jakes.webp" alt="Jake's template" width="100%"><br><b>Jake's</b></td>
+<td align="center" width="50%"><img src="docs/images/template-jake-sans.webp" alt="Jake Sans template" width="100%"><br><b>Jake Sans</b></td>
 </tr>
 </table>
 
